@@ -1,0 +1,17 @@
+! Reconstructed for privileged EXEC. Exclusion ranges follow the lab plan.
+! The captured pool counters do not establish the original excluded ranges.
+configure terminal
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.11.1 192.168.11.9
+ip dhcp pool IT-DEPARTMENT
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.10.5
+ exit
+ip dhcp pool HR-DEPARTMENT
+ network 192.168.11.0 255.255.255.0
+ default-router 192.168.11.1
+ dns-server 192.168.10.5
+ exit
+end
+copy running-config startup-config
